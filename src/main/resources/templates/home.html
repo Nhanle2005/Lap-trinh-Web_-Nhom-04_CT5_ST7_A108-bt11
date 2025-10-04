@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8" />
+    <title>Home</title>
+</head>
+<body>
+<h1>Welcome</h1>
+<p th:if="${#authentication?.name != null}">Logged in as <span th:text="${#authentication.name}"></span></p>
+<p th:if="${#authorization.expression('hasRole(\'ADMIN\')')}">You are an admin — <a th:href="@{/customer/all}">View all customers</a></p>
+<p th:if="${#authorization.expression('hasRole(\'USER\')')}">You are a user — <a th:href="@{/customer/001}">View customer 001</a></p>
+<p><a th:href="@{/hello}">Public hello</a></p>
+<p sec:authorize="isAuthenticated()"><a th:href="@{/logout}">Logout</a></p>
+<p sec:authorize="!isAuthenticated()"><a th:href="@{/login}">Login</a></p>
+</body>
+</html>
